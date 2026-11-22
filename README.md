@@ -64,8 +64,8 @@ quantum-vehicle-routing/
 ## Installation
 
 ```bash
-git clone <repo-url>
-cd quantum-vehicle-routing
+git clone https://github.com/NinadHirani/Solving-the-Capacitated-Vehicle-Routing-Problem-Using-the-Quantum-Approximate-Optimization-Algorithm.git
+cd Solving-the-Capacitated-Vehicle-Routing-Problem-Using-the-Quantum-Approximate-Optimization-Algorithm
 python -m venv venv
 source venv/bin/activate  # or venv\Scripts\activate on Windows
 pip install -r requirements.txt
@@ -161,3 +161,23 @@ See `results/benchmark_table.csv` for the full comparison. Key findings:
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+## Cite this work
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23394482.svg)](https://doi.org/10.5281/zenodo.23394482)
+
+If you use this code or the study, please cite the accompanying preprint:
+
+> Hirani, Ninad (2026). *Solving the Capacitated Vehicle Routing Problem Using the Quantum Approximate Optimization Algorithm: A Benchmark Against Classical Guided Local Search*. Zenodo. DOI [10.5281/zenodo.23394482](https://doi.org/10.5281/zenodo.23394482). Licensed under CC BY 4.0.
+
+```bibtex
+@misc{hirani2026cvrpqaoa,
+  author       = {Hirani, Ninad},
+  title        = {{Solving the Capacitated Vehicle Routing Problem Using the Quantum Approximate Optimization Algorithm: A Benchmark Against Classical Guided Local Search}},
+  month        = oct,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.23394482},
+  url          = {https://doi.org/10.5281/zenodo.23394482}
+}
+```

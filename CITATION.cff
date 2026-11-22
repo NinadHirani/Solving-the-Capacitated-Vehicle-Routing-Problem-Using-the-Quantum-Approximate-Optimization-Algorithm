@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Quantum Vehicle Routing Project"
+authors:
+  - family-names: "Hirani"
+    given-names: "Ninad"
+    orcid: "https://orcid.org/0009-0009-5448-573X"
+version: "1.0"
+date-released: "2026-07-23"
+license: "MIT"
+repository-code: "https://github.com/NinadHirani/Solving-the-Capacitated-Vehicle-Routing-Problem-Using-the-Quantum-Approximate-Optimization-Algorithm"
+doi: "10.5281/zenodo.21510475"
+preferred-citation:
+  type: "generic"
+  title: "Solving the Capacitated Vehicle Routing Problem Using the Quantum Approximate Optimization Algorithm: A Benchmark Against Classical Guided Local Search"
+  authors:
+    - family-names: "Hirani"
+      given-names: "Ninad"
+      orcid: "https://orcid.org/0009-0009-5448-573X"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.23394482"
