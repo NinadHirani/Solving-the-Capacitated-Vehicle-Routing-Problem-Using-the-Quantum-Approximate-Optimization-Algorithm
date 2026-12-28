@@ -181,3 +181,7 @@ If you use this code or the study, please cite the accompanying preprint:
   url          = {https://doi.org/10.5281/zenodo.23394482}
 }
 ```
+
+### Reproducible tiny classical reference
+
+Run `python -m src.benchmark.exact_small --instance data/instance_seed42.json` to verify the saved three-customer example independently by exhaustive classical enumeration (at most seven customers). It returns feasible route `[1, 2, 3]` and distance approximately 137.7065 for the saved seed. Run `python -m unittest tests.test_exact_small -v` for deterministic, capacity and boundary checks. This is a small classical baseline, not a QAOA result or evidence of a quantum advantage. The original benchmarks and research remain intact.
