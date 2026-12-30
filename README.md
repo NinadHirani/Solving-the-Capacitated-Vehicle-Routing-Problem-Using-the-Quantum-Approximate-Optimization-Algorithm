@@ -55,7 +55,7 @@ quantum-vehicle-routing/
 │   │   └── compare.py              # Solver comparison & CSV output
 │   └── visualize/
 │       └── plots.py                # Publication-quality matplotlib figures
-├── tests/                          # 17 unit tests (pytest)
+├── tests/                          # research regression tests (pytest)
 ├── run_all.py                      # One-command full pipeline execution
 ├── requirements.txt                # Python dependencies
 └── README.md
@@ -185,3 +185,7 @@ If you use this code or the study, please cite the accompanying preprint:
 ### Reproducible tiny classical reference
 
 Run `python -m src.benchmark.exact_small --instance data/instance_seed42.json` to verify the saved three-customer example independently by exhaustive classical enumeration (at most seven customers). It returns feasible route `[1, 2, 3]` and distance approximately 137.7065 for the saved seed. Run `python -m unittest tests.test_exact_small -v` for deterministic, capacity and boundary checks. This is a small classical baseline, not a QAOA result or evidence of a quantum advantage. The original benchmarks and research remain intact.
+
+## Portfolio verification
+
+The CI workflow runs the repository’s full Python test suite using CPU simulators and records the resolved dependency versions. It does not run the long default full benchmark, publish results, or claim quantum hardware execution. For a quick independent check of the saved three-customer fixture, run `python -m unittest tests.test_exact_small -v`. The exact classical reference is an intentionally tiny-scale check, not a scalable solver. The published comparison and its limitations remain unchanged.
