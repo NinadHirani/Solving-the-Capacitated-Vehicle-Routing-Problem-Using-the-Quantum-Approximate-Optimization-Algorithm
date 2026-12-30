@@ -91,6 +91,9 @@ def solve_cvrp_qaoa(
         ``{best_bitstring, best_value, runtime_seconds,
         convergence_history, num_qubits, raw_result}``
     """
+    if not isinstance(shots, int) or isinstance(shots, bool) or shots < 1:
+        raise ValueError("shots must be a positive integer")
+
     # Seed reproducibility
     algorithm_globals.random_seed = seed
 
@@ -112,7 +115,7 @@ def solve_cvrp_qaoa(
         raise ValueError(f"Unsupported optimizer: {optimizer}")
 
     # Build QAOA instance with sampler
-    sampler = TranspiledStatevectorSampler(seed=seed)
+    sampler = TranspiledStatevectorSampler(seed=seed, default_shots=shots)
 
     qaoa = QAOA(
         sampler=sampler,

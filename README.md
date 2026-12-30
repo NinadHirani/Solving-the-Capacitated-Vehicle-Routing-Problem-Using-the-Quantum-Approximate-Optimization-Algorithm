@@ -189,3 +189,29 @@ Run `python -m src.benchmark.exact_small --instance data/instance_seed42.json` t
 ## Portfolio verification
 
 The CI workflow runs the repository’s full Python test suite using CPU simulators and records the resolved dependency versions. It does not run the long default full benchmark, publish results, or claim quantum hardware execution. For a quick independent check of the saved three-customer fixture, run `python -m unittest tests.test_exact_small -v`. The exact classical reference is an intentionally tiny-scale check, not a scalable solver. The published comparison and its limitations remain unchanged.
+
+### Bounded CPU reproduction (development check)
+
+The small reproduction uses a frozen Python 3.12 dependency set recorded in
+`requirements-reproduction.txt`. Existing published benchmark files are unchanged.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-reproduction.txt
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m scripts.reproduce_small
+```
+
+The check reproduces the saved three-customer exact classical distance
+137.70652494158617 and runs a separate two-customer, eight-qubit CPU simulation
+with seeds 42–44, one layer, eight optimizer iterations and 128 shots.
+On the recorded environment, one of three simulated runs was feasible; its
+distance was 138.0032 (exact classical reference 138.00318019730673).
+The other two runs were infeasible and excluded from distance statistics.
+This is a diagnostic check of solver behavior, not a reproduction of the
+full published benchmark. It does not demonstrate quantum advantage.
+Timings vary by machine. The script prints JSON to stdout and optimizer
+progress to stderr; it never rewrites the original benchmark files.
+
+The development solver now honors the caller's requested shot count through
+the sampler's default shots. Prior published results remain historical.

@@ -34,3 +34,24 @@ class TestQAOASolver:
         qubo, inst, dm = toy_qubo_and_instance
         result = solve_cvrp_qaoa(qubo, p_layers=1, shots=512, seed=42)
         assert len(result["convergence_history"]) > 0
+
+    @pytest.mark.parametrize("shots", [0, -1, 1.5, True])
+    def test_invalid_shots(self, toy_qubo_and_instance, shots):
+        qubo, _, _ = toy_qubo_and_instance
+        with pytest.raises(ValueError, match="shots"):
+            solve_cvrp_qaoa(qubo, shots=shots)
+
+    def test_requested_shots_reach_sampler(self, toy_qubo_and_instance, monkeypatch):
+        from src.quantum import qaoa_solver
+
+        qubo, _, _ = toy_qubo_and_instance
+        actual = qaoa_solver.TranspiledStatevectorSampler
+        observed = []
+
+        def recording_sampler(*args, **kwargs):
+            observed.append(kwargs["default_shots"])
+            return actual(*args, **kwargs)
+
+        monkeypatch.setattr(qaoa_solver, "TranspiledStatevectorSampler", recording_sampler)
+        solve_cvrp_qaoa(qubo, p_layers=1, max_iter=3, shots=64, seed=42)
+        assert observed == [64]

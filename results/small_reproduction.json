@@ -1,0 +1,69 @@
+{
+  "scope": "Small CPU simulation; failed runs excluded from distance statistics",
+  "versions": {
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "qiskit-algorithms": "0.4.0",
+    "qiskit-optimization": "0.7.0",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "ortools": "9.15.6755"
+  },
+  "saved_three_customer_exact": {
+    "method": "bounded exact enumeration (classical)",
+    "feasible": true,
+    "routes": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "total_distance": 137.70652494158617,
+    "scope": "Tiny educational baseline only; no QAOA execution."
+  },
+  "two_customer_exact": {
+    "method": "bounded exact enumeration (classical)",
+    "feasible": true,
+    "routes": [
+      [
+        1,
+        2
+      ]
+    ],
+    "total_distance": 138.00318019730673,
+    "scope": "Tiny educational baseline only; no QAOA execution."
+  },
+  "config": {
+    "instance_seed": 99,
+    "layers": 1,
+    "max_iterations": 8,
+    "shots": 128
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "qubits": 8,
+      "feasible": false,
+      "distance": null,
+      "seconds": 0.3158
+    },
+    {
+      "seed": 43,
+      "qubits": 8,
+      "feasible": false,
+      "distance": null,
+      "seconds": 0.2038
+    },
+    {
+      "seed": 44,
+      "qubits": 8,
+      "feasible": true,
+      "distance": 138.0032,
+      "seconds": 0.2069
+    }
+  ],
+  "feasible_count": 1,
+  "feasible_distance_population_variance": null,
+  "runtime_population_variance": 0.0027125355555555567
+}
